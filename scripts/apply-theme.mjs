@@ -52,7 +52,8 @@ function sync() {
   const theme = JSON.parse(raw.replace(/^\uFEFF/, ""));
   theme.css = css;
   const eol = raw.includes("\r\n") ? "\r\n" : "\n";
-  const next = (JSON.stringify(theme, null, 2) + "\n").replace(/\n/g, eol);
+  // Compact JSON: indentation would spend bytes the 32 KiB limit needs for CSS.
+  const next = JSON.stringify(theme) + eol;
   const bytes = Buffer.byteLength(next);
   if (bytes > THEME_BYTE_LIMIT) {
     throw new Error(`studio.json would be ${bytes} bytes; T3 allows ${THEME_BYTE_LIMIT}.`);
