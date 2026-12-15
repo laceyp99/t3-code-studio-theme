@@ -51,6 +51,8 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 - **Usage limits:** each limit bar is an LED ladder. Lit segments show what is left and run green to amber (60%) to red (80%) from left to right, like a DAW meter; used segments stay dark. The pace marker is a brass playhead line.
 - **Thread details:** the context meter is a fader that turns brass at 60% and red at 75%.
 - **Scrollbars:** a slot with a fader cap. Vertical scrollbars have seven small fader ticks to the left of the cap.
+- **Switches:** a recessed dark slot that turns sage when on, with a brass thumb when the setting is mixed.
+- **Markdown:** tables are rack readouts with a dark header, a brass line, and striped rows. Task lists use LEDs (green when done), inline code looks like recessed display text, and lists use brass play triangles for bullets and bar.beat numbers for steps (nested steps read 2.1, 2.2, and steps inside bullets read 01, 02). Headings are monospace, with the top two levels in sand over a brown strip that fades out and the third in plain grey-tan, quotes look like MIDI clips, and dividers are a sage waveform.
 - **Terminal:** warm charcoal background, moss-tinted ivory text, brass cursor.
 
 ## Install
@@ -106,7 +108,7 @@ If one machine fails, the others are still updated and the script exits with an 
 | `studio.css` | The same CSS as a separate file, for reading and editing. |
 | `scripts/apply-theme.mjs` | Syncs `studio.css` into `studio.json`, checks it, and applies it with `t3 theme set`. |
 
-If you edit `studio.css`, sync it into `studio.json` before importing (`node scripts/apply-theme.mjs --no-apply` does this). T3 refuses theme files over 32 KiB (32,768 bytes), which is why the CSS is minified. Native CSS nesting shares the theme selector while preserving its specificity.
+If you edit `studio.css`, sync it into `studio.json` before importing (`node scripts/apply-theme.mjs --no-apply` does this). T3 refuses theme files over 32 KiB (32,768 bytes), which is why the CSS is minified. Native CSS nesting shares the theme selector while preserving its specificity. Prefer single quotes in the CSS: each double quote takes an extra byte once it is escaped in `studio.json`.
 
 ## Limits
 
