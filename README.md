@@ -6,7 +6,7 @@ A dark, music-studio theme for T3 Code. Tape Room's warm brown panels and brass 
 
 ## Preview
 
-Screenshots from the current Studio theme in T3 Code Nightly on Windows, using the Tape Room + Subtle Moss palette and off-white piano keys.
+Screenshots from the current Studio theme in T3 Code Nightly on Windows, using the Tape Room + Subtle Moss palette and off-white piano keys. The arrangement ruler and record grooves images are renders of the same stylesheet on a simplified copy of the app.
 
 **Sidebar.** Native project icon colors, warm brown thread cards, and the play / pause / stop strips. The selected thread has an orange left edge; the unread **Done** thread below it has a green edge. The **Working** and **Settled** shelves appear below the other threads.
 
@@ -24,9 +24,13 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 
 ![Composer keys lighting through one loop of the riff](images/composer-keys.gif)
 
-**Arrangement ruler.** The thread header ends in a numbered bar ruler above the brass line. The white playhead follows how far the conversation is scrolled (here, the bottom of the thread), and the previous / next turn buttons sit at the ruler's left end.
+**Arrangement ruler.** The thread header ends in a numbered bar ruler above the brass line. The white playhead follows how far the conversation is scrolled.
 
-![Thread header with a numbered bar ruler, a playhead at the right end, and turn buttons at the left](images/arrangement-ruler.png)
+![Thread header with a numbered bar ruler starting at the left edge and a playhead partway along](images/arrangement-ruler.png)
+
+**Record grooves.** T3 Code's chat history ticks sit on a strip of vinyl beside the conversation, one groove per message you sent. Brass grooves are the turns on screen. Hover a groove to drop the needle and preview that turn, or click to jump to it.
+
+<img src="images/record-grooves.png" alt="Chat history ticks drawn as record grooves, with a needle on the hovered groove and a preview card labelled Turn 5 of 12" width="400">
 
 **Scrollbar fader.** Vertical scrollbars are a fader slot with level ticks beside it, and the cap moves with the scroll position. This conversation is scrolled 40% of the way down.
 
@@ -46,7 +50,8 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 - **Brand:** the app title reads "T3 Code Studio" with a small speaker icon, and the back / forward arrows are plain chevrons.
 - **Conversation:** one subtle, uniform grille layer on the chat canvas, sage `INPUT` / `OUTPUT` labels with a small LED, and code blocks styled as rack units. The composer has no blurred glass backdrop or outer shadow to darken the grille underneath it.
 - **Composer:** a brushed synth-style top panel with T3 branding, vents, screws, and unlabelled USB/DC sockets; two or three complete octaves of off-white piano keys starting on C, with solid brown attachment and selector panels when the composer is wider than 600px (full-width keys with overlapping controls in smaller composers), a brass knob for the model and reasoning picker, a header LED that turns green with a brass border while focus is inside the composer, a green play triangle for sending, keys that loop an eighth-note trance riff in brass while the focused prompt has text (two A keys an octave apart, held still, with reduced motion), and a red button with a black circle and a pulsing red glow to stop the running agent (glow animation respects reduced motion).
-- **Arrangement ruler:** the thread header ends in a numbered bar ruler with beat ticks above the brass line. A playhead follows how far the conversation is scrolled, and the previous / next turn buttons sit side by side at the ruler's left edge.
+- **Arrangement ruler:** the thread header ends in a numbered bar ruler with beat ticks above the brass line. A playhead follows how far the conversation is scrolled.
+- **Chat history:** the ticks beside the conversation are record grooves, brass for the turns on screen. The hovered groove gets a needle and a record-sleeve card with its position, such as `Turn 5 of 12`. In very long threads T3 Code groups several turns into one tick, so the numbers count ticks. The previous / next turn arrows are hidden; to step between turns from the keyboard, assign keys to T3 Code's `thread.previousTurn` and `thread.nextTurn` commands.
 - **Project dropdowns:** the new-thread project picker and the sidebar project filter look like an iPod playlist: a backlit LCD title bar, numbered tracks, a brass bar with ▶ on the highlighted row, ♪ in place of the current project's number, and a plain thin scrollbar instead of the fader.
 - **Usage limits:** each limit bar is an LED ladder. Lit segments show what is left and run green to amber (60%) to red (80%) from left to right, like a DAW meter; used segments stay dark. The pace marker is a brass playhead line.
 - **Thread details:** the context meter is a fader that turns brass at 60% and red at 75%.
