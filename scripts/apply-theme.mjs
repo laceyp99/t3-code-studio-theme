@@ -23,8 +23,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CSS_FILE = join(ROOT, "studio.css");
 const JSON_FILE = join(ROOT, "studio.json");
 const THEME_ID = "studio";
-// T3 refuses to publish a theme file over 32 KiB (ThemeFileTooLargeError).
-const THEME_BYTE_LIMIT = 32_768;
+// T3 rejects a theme whose `css` field is longer than this.
+const CSS_CHAR_LIMIT = 100_000;
 
 let watchMode = false;
 let apply = true;
@@ -50,16 +50,14 @@ function sync() {
   const css = readFileSync(CSS_FILE, "utf8");
   const raw = readFileSync(JSON_FILE, "utf8");
   const theme = JSON.parse(raw.replace(/^\uFEFF/, ""));
+  if (css.length > CSS_CHAR_LIMIT) {
+    throw new Error(`studio.css is ${css.length} characters; T3 allows ${CSS_CHAR_LIMIT}.`);
+  }
   theme.css = css;
   const eol = raw.includes("\r\n") ? "\r\n" : "\n";
-  // Compact JSON: indentation would spend bytes the 32 KiB limit needs for CSS.
   const next = JSON.stringify(theme) + eol;
-  const bytes = Buffer.byteLength(next);
-  if (bytes > THEME_BYTE_LIMIT) {
-    throw new Error(`studio.json would be ${bytes} bytes; T3 allows ${THEME_BYTE_LIMIT}.`);
-  }
   if (next !== raw) writeFileSync(JSON_FILE, next);
-  console.log(`Synced studio.css into studio.json (${bytes}/${THEME_BYTE_LIMIT} bytes).`);
+  console.log(`Synced studio.css into studio.json (${css.length}/${CSS_CHAR_LIMIT} characters).`);
 }
 
 function applyTheme() {
