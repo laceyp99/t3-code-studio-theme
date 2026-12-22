@@ -44,21 +44,31 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 
 <img src="images/project-playlist.png" alt="Project picker styled as a playlist with track numbers and a brass highlighted row" width="360">
 
+**Session controls.** Tool calls, approvals, compaction, worktree setup, menus, and the terminal header. This is a render of the same stylesheet on a simplified copy of the app.
+
+![Tool calls as green clips with a brass running clip, an approval card with red and green drum pad buttons, compaction notes on torn white tape, setup status LEDs, brass menu highlights, and a terminal rack header](images/session-controls.png)
+
 ## What it changes
 
 - **Sidebar:** warm brown rounded thread cards with a play / pause / stop strip. Play lights green while a thread is working, pause brass when idle, stop red when settled. When a thread needs you, the third button takes over: a blinking red record-arm light for a tool call waiting on approval, a red talkback mic when the agent asked a question, and a red stop square when the run failed. Native project icons keep their colors. On hover or keyboard focus, the transport strip is fully replaced by the native snooze and settle actions, which appear as console-style fast-forward (snooze) and stop (settle) buttons, keeping their original tooltips and behavior. Done or unread threads get a green left edge; the selected thread gets an orange edge instead. Threads with an unsent draft get a yellow tint.
 - **Brand:** the app title reads "T3 Code Studio" with a small speaker icon, and the back / forward arrows are plain chevrons.
 - **Conversation:** one subtle, uniform grille layer on the chat canvas, sage `INPUT` / `OUTPUT` labels with a small LED, and code blocks styled as rack units. The composer has no blurred glass backdrop or outer shadow to darken the grille underneath it.
+- **Tool calls:** each call or group of calls is an arrangement clip: green when finished, red when it failed. An open group is one region with its steps listed inside, and long groups scroll without a visible scrollbar. The running one turns brass with a blinking launch arrow, which stays lit with reduced motion.
+- **Approvals:** a red-outlined card with a record light and drum pad buttons, red for decline and green for approve.
+- **Compaction:** the note marking where older context was summarized is handwritten on a torn strip of white console tape, in red ink if it failed. The handwriting uses Ink Free on Windows and falls back to another handwritten font elsewhere.
+- **Worktree setup:** each step has a power-up LED: dark while pending, amber while running or on a warning, green when done, red if it failed.
 - **Composer:** a brushed synth-style top panel with T3 branding, vents, screws, and unlabelled USB/DC sockets; two or three complete octaves of off-white piano keys starting on C, with solid brown attachment and selector panels when the composer is wider than 600px (full-width keys with overlapping controls in smaller composers), a brass knob for the model and reasoning picker, a header LED that turns green with a brass border while focus is inside the composer, a green play triangle for sending, keys that loop an eighth-note trance riff in brass while the focused prompt has text (two A keys an octave apart, held still, with reduced motion), and a red button with a black circle and a pulsing red glow to stop the running agent (glow animation respects reduced motion).
 - **Arrangement ruler:** the thread header ends in a numbered bar ruler with beat ticks above the brass line. A playhead follows how far the conversation is scrolled.
 - **Chat history:** the ticks beside the conversation are record grooves centred between the sidebar and the messages, brass for the turns on screen. The hovered groove gets a needle and a frosted sage card with its position, such as `Turn 5 of 12`. In very long threads T3 Code groups several turns into one tick, so the numbers count ticks. The previous / next turn arrows are hidden; to step between turns from the keyboard, assign keys to T3 Code's `thread.previousTurn` and `thread.nextTurn` commands.
 - **Project dropdowns:** the new-thread project picker and the sidebar project filter look like an iPod playlist: a backlit LCD title bar, numbered tracks, a brass bar with ▶ on the highlighted row, ♪ in place of the current project's number, and a plain thin scrollbar instead of the fader.
+- **Menus:** the highlighted row in menus, dropdowns, the model picker, and the command palette is brass, and the command palette has an LCD title bar. Right-click menus in the desktop app are drawn by the operating system and keep their look.
 - **Usage limits:** each limit bar is an LED ladder. Lit segments show what is left and run green to amber (60%) to red (80%) from left to right, like a DAW meter; used segments stay dark. The pace marker is a brass playhead line.
 - **Thread details:** the context meter is a fader that turns brass at 60% and red at 75%.
 - **Scrollbars:** a slot with a fader cap. Vertical scrollbars have seven small fader ticks to the left of the cap.
 - **Switches:** a recessed dark slot that turns sage when on, with a brass thumb when the setting is mixed.
 - **Markdown:** tables are rack readouts with a dark header, a brass line, and striped rows. Task lists use LEDs (green when done), inline code looks like recessed display text, and lists use brass play triangles for bullets and bar.beat numbers for steps (nested steps read 2.1, 2.2, and steps inside bullets read 01, 02). Headings are monospace, with the top two levels in sand over a brown strip that fades out and the third in plain grey-tan, quotes look like MIDI clips, and dividers are a sage waveform.
-- **Terminal:** warm charcoal background, moss-tinted ivory text, brass cursor.
+- **Terminal:** a rack header labelled `TERMINAL` with a level meter (decorative, it does not react to output), warm charcoal background, moss-tinted ivory text, brass cursor.
+- **Status colours:** success and info use the theme's green and blue, and search matches are highlighted in brass.
 
 ## Install
 
@@ -86,7 +96,7 @@ Edit `studio.css`, then run (requires Node.js):
 node scripts/apply-theme.mjs --watch
 ```
 
-On each save it copies `studio.css` into the `css` field of `studio.json`, checks that the theme file stays under T3's 32 KiB limit, and runs `t3 theme set`, so the open app updates as you edit. Drop `--watch` to apply once, or use `--no-apply` to only sync and check. Other flags, such as `--base-dir <dir>`, go to the local `t3 theme set`.
+On each save it copies `studio.css` into the `css` field of `studio.json`, checks that the CSS stays under T3's 100,000-character limit, and runs `t3 theme set`, so the open app updates as you edit. Drop `--watch` to apply once, or use `--no-apply` to only sync and check. Other flags, such as `--base-dir <dir>`, go to the local `t3 theme set`.
 
 ### Apply on other machines
 
@@ -113,7 +123,7 @@ If one machine fails, the others are still updated and the script exits with an 
 | `studio.css` | The same CSS as a separate file, for reading and editing. |
 | `scripts/apply-theme.mjs` | Syncs `studio.css` into `studio.json`, checks it, and applies it with `t3 theme set`. |
 
-If you edit `studio.css`, sync it into `studio.json` before importing (`node scripts/apply-theme.mjs --no-apply` does this). T3 refuses theme files over 32 KiB (32,768 bytes), which is why the CSS is minified. Native CSS nesting shares the theme selector while preserving its specificity. Prefer single quotes in the CSS: each double quote takes an extra byte once it is escaped in `studio.json`.
+If you edit `studio.css`, sync it into `studio.json` before importing (`node scripts/apply-theme.mjs --no-apply` does this). T3 allows up to 100,000 characters of CSS. Native CSS nesting shares the theme selector while preserving its specificity.
 
 ## Limits
 
@@ -121,6 +131,7 @@ If you edit `studio.css`, sync it into `studio.json` before importing (`node scr
 - The theme is CSS only. The transport strip, piano keys, and knob are visual; they do not add new actions.
 - Many rules rely on T3's internal markup. A T3 update can stop individual rules from applying; the rest of the theme keeps working.
 - Dark appearance only.
+- Older T3 Code versions, including 0.1.8, refuse theme files over 32 KiB. Studio is larger than that, so update T3 Code if it reports that the file is too large. 0.1.17 accepts it.
 
 ## Troubleshooting
 
