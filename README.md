@@ -36,6 +36,10 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 
 <img src="images/scroll-fader.png" alt="Scrollbar drawn as a fader slot with tick marks and a two-tone fader cap 40% of the way down" width="71">
 
+**Issue comments.** The dark sage comment box blurs the text scrolling behind it and leaves the fader and its tick marks visible. This browser preview recreates the issue panel.
+
+![The Leave a comment box ends just before the scrollbar ticks](images/issue-comment.png)
+
 **Usage limits.** Each limit bar is an LED ladder that runs green, amber, then red from left to right. Lit segments show what is left, dark segments what is used, and the brass line is T3's pace marker.
 
 ![Usage limits view with LED ladder meters and brass pace markers](images/usage-led-meters.png)
