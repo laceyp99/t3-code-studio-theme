@@ -70,11 +70,12 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 - **Machine strip:** the machine, workspace, branch, and permissions icons under the composer each sit on a small keycap. Hovering a control, or opening its menu, lights only the keycap in sage glass.
 - **Model menu:** providers sit in round patch jacks with a brass glow around the active one, a green light marks the model in use, and the `Alt` shortcuts are small keys. The permissions icon has the same keycap as the machine strip, and Ultracode is a push key that lights up in sage glass while it is on.
 - **Permissions:** the four levels are push keys, and the active one lights up in sage glass. When a thread uses a different level from your default, it shows as an extra section on the end of the model box.
-- **Files and mentions:** each chip is a small audio clip in the colour T3 Code gives its type.
-- **Side panel tabs:** a row of raised keys. The open tab lights up in sage glass.
+- **Files and mentions:** each chip is a small audio clip in the colour T3 Code gives its type. Images, which have no colour of their own, are orange.
+- **Side panel tabs:** a row of raised keys. The open tab is dark green smoked glass with sage text.
 - **Agent questions:** answers are a bank of push buttons. The chosen one stays pressed in with its lamp lit.
 - **Stashed prompts:** a sample browser with a brass highlighted row. The waveforms are decorative.
 - **Notifications:** rack power units with cooling vents and a jewel lamp: red for errors, yellow for warnings, green for success, blue for info, and blinking brass while something loads. The dismiss button sits inside the unit, and the vents make way when the notification has a button of its own.
+- **Confirmations:** raised keys under a thin brass line, which turns red when the action deletes something.
 - **Empty pages:** three brass LEDs light in turn in place of the page icon. They stay lit with reduced motion.
 - **Project dropdowns:** the new-thread project picker and the sidebar project filter look like an iPod playlist: a backlit LCD title bar, numbered tracks, a brass bar with ▶ on the highlighted row, ♪ in place of the current project's number, and a plain thin scrollbar instead of the fader.
 - **Menus:** the highlighted row in menus, dropdowns, the model picker, and the command palette is brass, and the command palette has an LCD title bar. Right-click menus in the desktop app are drawn by the operating system and keep their look.
