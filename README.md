@@ -66,8 +66,12 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 - **Chat history:** the ticks beside the conversation are record grooves centred between the sidebar and the messages, brass for the turns on screen. The hovered groove gets a needle and a frosted sage card with its position, such as `Turn 5 of 12`. In very long threads T3 Code groups several turns into one tick, so the numbers count ticks. The previous / next turn arrows are hidden; to step between turns from the keyboard, assign keys to T3 Code's `thread.previousTurn` and `thread.nextTurn` commands.
 - **Scroll to end:** a skip-to-end transport key. While the agent is working it also shows the current status, such as `Working...`.
 - **Worked for:** the collapsed row for finished work is a small play pill with the length as a track time, so `Worked for 4m 12s` reads `4:12`. A stopped run shows a red stop square instead of the green play triangle. The triangle points down while the row is open. A small embedded font draws the icon and the time, so the text underneath stays the same. In other languages the pill always shows the play triangle.
-- **Reasoning levels:** a plugin-style knob beside the list, with a brass arc that fills up to the selected level.
+- **Reasoning levels:** a large plugin-style knob below the list, with a tick for each level and a brass arc that fills up to the selected one. On narrow screens the knob sits beside the list.
 - **Machine strip:** the machine, workspace, branch, and permissions icons under the composer each sit on a small keycap. Hovering a control, or opening its menu, lights only the keycap in sage glass.
+- **Model menu:** providers sit in round patch jacks with a brass glow around the active one, a green light marks the model in use, and the `Alt` shortcuts are small keys. The permissions icon has the same keycap as the machine strip, and Ultracode is a push key that lights up in sage glass while it is on.
+- **Permissions:** the four levels are push keys, and the active one lights up in sage glass. When a thread uses a different level from your default, it shows as an extra section on the end of the model box.
+- **Files and mentions:** each chip is a small audio clip in the colour T3 Code gives its type.
+- **Side panel tabs:** a row of raised keys. The open tab lights up in sage glass.
 - **Agent questions:** answers are a bank of push buttons. The chosen one stays pressed in with its lamp lit.
 - **Stashed prompts:** a sample browser with a brass highlighted row. The waveforms are decorative.
 - **Notifications:** rack power units with cooling vents and a jewel lamp: red for errors, yellow for warnings, green for success, blue for info, and blinking brass while something loads. The dismiss button sits inside the unit, and the vents make way when the notification has a button of its own.
@@ -78,6 +82,7 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 - **Thread details:** the context meter is a fader that turns brass at 60% and red at 75%.
 - **Scrollbars:** a slot with a fader cap. Vertical scrollbars have seven small fader ticks to the left of the cap.
 - **Switches:** a recessed dark slot that turns sage when on, with a brass thumb when the setting is mixed.
+- **Checkboxes:** small drum pads that light green when ticked and brass when only some items are ticked.
 - **Markdown:** tables are rack readouts with a dark header, a brass line, and striped rows. Task lists use LEDs (green when done), inline code looks like recessed display text, and lists use brass play triangles for bullets and bar.beat numbers for steps (nested steps read 2.1, 2.2, and steps inside bullets read 01, 02). Headings are monospace, with the top two levels in sand over a brown strip that fades out and the third in plain grey-tan, quotes look like MIDI clips, and dividers are a sage waveform.
 - **Terminal:** a rack header labelled `TERMINAL` with a level meter (decorative, it does not react to output), warm charcoal background, moss-tinted ivory text, brass cursor.
 - **Status colours:** success and info use the theme's green and blue, and search matches are highlighted in brass.
