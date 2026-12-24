@@ -68,10 +68,10 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 - **Worked for:** the collapsed row for finished work is a small play pill with the length as a track time, so `Worked for 4m 12s` reads `4:12`. A stopped run shows a red stop square instead of the green play triangle. The triangle points down while the row is open. A small embedded font draws the icon and the time, so the text underneath stays the same. In other languages the pill always shows the play triangle.
 - **Reasoning levels:** a large plugin-style knob below the list, with a tick for each level and a brass arc that fills up to the selected one. On narrow screens the knob sits beside the list.
 - **Machine strip:** the machine, workspace, branch, and permissions icons under the composer each sit on a small keycap. Hovering a control, or opening its menu, lights only the keycap in sage glass.
-- **Model menu:** providers sit in round patch jacks with a brass glow around the active one, a green light marks the model in use, and the `Alt` shortcuts are small keys. The permissions icon has the same keycap as the machine strip, and Ultracode is a push key that lights up in sage glass while it is on.
+- **Model menu:** providers sit in round patch jacks with a brass glow around the active one, a green light marks the model in use, and the `Alt` shortcuts are small keys at the right edge of each row, like shortcuts everywhere else in the app. The permissions icon has the same keycap as the machine strip, and Ultracode is a push key that lights up in sage glass while it is on.
 - **Permissions:** the four levels are push keys, and the active one lights up in sage glass. When a thread uses a different level from your default, it shows as an extra section on the end of the model box.
 - **Files and mentions:** each chip is a small audio clip in the colour T3 Code gives its type. Images, which have no colour of their own, are orange.
-- **Side panel tabs:** a row of raised keys. The open tab is dark green smoked glass with sage text.
+- **Side panel tabs:** a row of raised keys. The open tab is dark green smoked glass with sage text. The Summary, Timeline, and Code tabs on pull requests match.
 - **Agent questions:** answers are a bank of push buttons. The chosen one stays pressed in with its lamp lit.
 - **Stashed prompts:** a sample browser with a brass highlighted row. The waveforms are decorative.
 - **Notifications:** rack power units with cooling vents and a jewel lamp: red for errors, yellow for warnings, green for success, blue for info, and blinking brass while something loads. The dismiss button sits inside the unit, and the vents make way when the notification has a button of its own.
@@ -80,6 +80,7 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 - **Project dropdowns:** the new-thread project picker and the sidebar project filter look like an iPod playlist: a backlit LCD title bar, numbered tracks, a brass bar with ▶ on the highlighted row, ♪ in place of the current project's number, and a plain thin scrollbar instead of the fader.
 - **Menus:** the highlighted row in menus, dropdowns, the model picker, and the command palette is brass, and the command palette has an LCD title bar. Right-click menus in the desktop app are drawn by the operating system and keep their look.
 - **Usage limits:** each limit bar is an LED ladder. Lit segments show what is left and run green to amber (60%) to red (80%) from left to right, like a DAW meter; used segments stay dark. The pace marker is a brass playhead line.
+- **Usage tables:** the breakdown by model or day under Usage > Cost and Tokens has a dark header with brass labels and striped rows, like the tables in chat.
 - **Thread details:** the context meter is a fader that turns brass at 60% and red at 75%.
 - **Scrollbars:** a slot with a fader cap. Vertical scrollbars have seven small fader ticks to the left of the cap.
 - **Switches:** a recessed dark slot that turns sage when on, with a brass thumb when the setting is mixed.
