@@ -54,7 +54,7 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 
 ## What it changes
 
-- **Sidebar:** warm brown rounded thread cards with a play / pause / stop strip. Play lights green while a thread is working, pause brass when idle, stop red when settled. When a thread needs you, the third button takes over: a blinking red record-arm light for a tool call waiting on approval, a red talkback mic when the agent asked a question, and a red stop square when the run failed. Native project icons keep their colors. On hover or keyboard focus, the transport strip is fully replaced by the native snooze and settle actions, which appear as console-style fast-forward (snooze) and stop (settle) buttons, keeping their original tooltips and behavior. Done or unread threads get a green left edge; the selected thread gets an orange edge instead. Threads with an unsent draft get a yellow tint.
+- **Sidebar:** warm brown rounded thread cards with a play / pause / stop strip. Play lights green while a thread is working, pause brass when idle, stop red when settled. When a thread needs you, the third button takes over: a blinking red record-arm light for a tool call waiting on approval, a red talkback mic when the agent asked a question, and a red stop square when the run failed. Native project icons keep their colors. On hover or keyboard focus, the transport strip is fully replaced by the native snooze and settle actions, which appear as console-style fast-forward (snooze) and stop (settle) buttons, keeping their original tooltips and behavior. Done or unread threads get a green left edge; the selected thread gets an orange edge instead. Threads with an unsent draft get a yellow tint. Pinned threads have a brass frame and pin, and snoozed threads have a blue `M` for mute.
 - **Brand:** the app title reads "T3 Code Studio" with a small speaker icon, and the back / forward arrows are plain chevrons.
 - **Conversation:** one subtle, uniform grille layer on the chat canvas, sage `INPUT` / `OUTPUT` labels with a small LED, and code blocks styled as rack units. The composer has no blurred glass backdrop or outer shadow to darken the grille underneath it.
 - **Tool calls:** each call or group of calls is an arrangement clip: green when finished, red when it failed. An open group is one region with its steps listed inside, and long groups scroll without a visible scrollbar. The running one turns brass with a blinking launch arrow, which stays lit with reduced motion.
@@ -64,6 +64,14 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 - **Composer:** a brushed synth-style top panel with T3 branding, vents, screws, and unlabelled USB/DC sockets; two or three complete octaves of off-white piano keys starting on C, with solid brown attachment and selector panels when the composer is wider than 600px (full-width keys with overlapping controls in smaller composers), a brass knob for the model and reasoning picker, a header LED that turns green with a brass border while focus is inside the composer, a green play triangle for sending, keys that loop an eighth-note trance riff in brass while the focused prompt has text (two A keys an octave apart, held still, with reduced motion), and a red button with a black circle and a pulsing red glow to stop the running agent (glow animation respects reduced motion).
 - **Arrangement ruler:** the thread header ends in a numbered bar ruler with beat ticks above the brass line. A playhead follows how far the conversation is scrolled.
 - **Chat history:** the ticks beside the conversation are record grooves centred between the sidebar and the messages, brass for the turns on screen. The hovered groove gets a needle and a frosted sage card with its position, such as `Turn 5 of 12`. In very long threads T3 Code groups several turns into one tick, so the numbers count ticks. The previous / next turn arrows are hidden; to step between turns from the keyboard, assign keys to T3 Code's `thread.previousTurn` and `thread.nextTurn` commands.
+- **Scroll to end:** a skip-to-end transport key. While the agent is working it also shows the current status, such as `Working...`.
+- **Worked for:** the collapsed row for finished work is a small play pill with the length as a track time, so `Worked for 4m 12s` reads `4:12`. A stopped run shows a red stop square instead of the green play triangle. The triangle points down while the row is open. A small embedded font draws the icon and the time, so the text underneath stays the same. In other languages the pill always shows the play triangle.
+- **Reasoning levels:** a plugin-style knob beside the list, with a brass arc that fills up to the selected level.
+- **Machine strip:** the machine, workspace, branch, and permissions icons under the composer each sit on a small keycap. Hovering a control, or opening its menu, lights only the keycap in sage glass.
+- **Agent questions:** answers are a bank of push buttons. The chosen one stays pressed in with its lamp lit.
+- **Stashed prompts:** a sample browser with a brass highlighted row. The waveforms are decorative.
+- **Notifications:** rack power units with cooling vents and a jewel lamp: red for errors, yellow for warnings, green for success, blue for info, and blinking brass while something loads. The dismiss button sits inside the unit, and the vents make way when the notification has a button of its own.
+- **Empty pages:** three brass LEDs light in turn in place of the page icon. They stay lit with reduced motion.
 - **Project dropdowns:** the new-thread project picker and the sidebar project filter look like an iPod playlist: a backlit LCD title bar, numbered tracks, a brass bar with ▶ on the highlighted row, ♪ in place of the current project's number, and a plain thin scrollbar instead of the fader.
 - **Menus:** the highlighted row in menus, dropdowns, the model picker, and the command palette is brass, and the command palette has an LCD title bar. Right-click menus in the desktop app are drawn by the operating system and keep their look.
 - **Usage limits:** each limit bar is an LED ladder. Lit segments show what is left and run green to amber (60%) to red (80%) from left to right, like a DAW meter; used segments stay dark. The pace marker is a brass playhead line.
@@ -80,7 +88,7 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 2. In T3 Code, open **Settings > Appearance > Import theme** and pick the file.
 3. Choose **Studio**.
 
-The JSON includes the CSS. There are no fonts, scripts, or remote assets.
+The JSON includes the CSS. It also embeds one small font for the track times. There are no scripts or remote assets.
 
 ### Set it for a whole environment
 
@@ -125,6 +133,7 @@ If one machine fails, the others are still updated and the script exits with an 
 | --- | --- |
 | `studio.json` | The importable theme: color palette plus the CSS. |
 | `studio.css` | The same CSS as a separate file, for reading and editing. |
+| `scripts/build-track-font.py` | Rebuilds the embedded track time font. Only needed to change how times are drawn. |
 | `scripts/apply-theme.mjs` | Syncs `studio.css` into `studio.json`, checks it, and applies it with `t3 theme set`. |
 
 If you edit `studio.css`, sync it into `studio.json` before importing (`node scripts/apply-theme.mjs --no-apply` does this). T3 allows up to 100,000 characters of CSS. Native CSS nesting shares the theme selector while preserving its specificity.
@@ -149,4 +158,4 @@ Restart T3 if the change doesn't apply right away.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The embedded track time font is a modified subset of [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), copyright 2020 The JetBrains Mono Project Authors, under the [SIL Open Font License 1.1](https://openfontlicense.org).
