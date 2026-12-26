@@ -82,6 +82,7 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 - **Usage limits:** each limit bar is an LED ladder. Lit segments show what is left and run green to amber (60%) to red (80%) from left to right, like a DAW meter; used segments stay dark. The pace marker is a brass playhead line.
 - **Usage tables:** the breakdown by model or day under Usage > Cost and Tokens has a dark header with brass labels and striped rows, like the tables in chat.
 - **Thread details:** the context meter is a fader that turns brass at 60% and red at 75%.
+- **Updates:** the update button is a round key whose edge lights green when an update is available. While updating it widens into a status pill with a pulsing ring, or a filling one while the app downloads. Amber means slow and red means failed. Provider update notices use a matching status LED.
 - **Scrollbars:** a slot with a fader cap. Vertical scrollbars have seven small fader ticks to the left of the cap.
 - **Switches:** a recessed dark slot that turns sage when on, with a brass thumb when the setting is mixed.
 - **Checkboxes:** small drum pads that light green when ticked and brass when only some items are ticked.
