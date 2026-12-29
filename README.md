@@ -40,7 +40,7 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 
 ![The Leave a comment box ends just before the scrollbar ticks](images/issue-comment.png)
 
-**Usage limits.** Each limit bar is an LED ladder that runs green, amber, then red from left to right. Lit segments show what is left, dark segments what is used, and the brass line is T3's pace marker.
+**Usage limits.** Each limit bar is an LED ladder that runs green, amber, then red from left to right. Lit segments show what is left, dark segments what is used, and the ivory fader cap is T3's pace marker.
 
 ![Usage limits view with LED ladder meters and brass pace markers](images/usage-led-meters.png)
 
@@ -79,7 +79,7 @@ Screenshots from the current Studio theme in T3 Code Nightly on Windows, using t
 - **Empty pages:** three brass LEDs light in turn in place of the page icon. They stay lit with reduced motion.
 - **Project dropdowns:** the new-thread project picker and the sidebar project filter look like an iPod playlist: a backlit LCD title bar, numbered tracks, a brass bar with ▶ on the highlighted row, ♪ in place of the current project's number, and a plain thin scrollbar instead of the fader.
 - **Menus:** the highlighted row in menus, dropdowns, the model picker, and the command palette is brass, and the command palette has an LCD title bar. Right-click menus in the desktop app are drawn by the operating system and keep their look.
-- **Usage limits:** each limit bar is an LED ladder. Lit segments show what is left and run green to amber (60%) to red (80%) from left to right, like a DAW meter; used segments stay dark. The pace marker is a brass playhead line.
+- **Usage limits:** each limit bar is an LED ladder. Lit segments show what is left and run green to amber (60%) to red (80%) from left to right, like a DAW meter; used segments stay dark. The pace marker is an ivory fader cap, like the ones on the scrollbars.
 - **Usage tables:** the breakdown by model or day under Usage > Cost and Tokens has a dark header with brass labels and striped rows, like the tables in chat.
 - **Thread details:** the context meter is an ivory playhead on a dark groove, like a music player's progress bar. It stays one colour at every level, and a brass tick marks where T3 compacts the context automatically, when that is set. CPU, memory, and disk load use the same LED ladder as the usage limits, but lit segments show what is in use. The whole bar turns amber or red when T3 reports that work is waiting on that resource.
 - **Updates:** the update button is a round key whose edge lights green when an update is available. While updating it widens into a status pill with a pulsing ring, or a filling one while the app downloads. Amber means slow and red means failed. Provider update notices use a matching status LED.
